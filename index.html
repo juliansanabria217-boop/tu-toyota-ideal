@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toyota Elige - Tu Concesionario Oficial</title>
+    <!-- Tailwind CSS CDN para un estilo moderno y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1a202c;
+        }
+        .hero {
+            background-color: #1a202c; /* Color de fondo original, muy oscuro */
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+        }
+        .card-image {
+            transition: transform 0.3s ease-in-out;
+        }
+        .card-image:hover {
+            transform: scale(1.05);
+        }
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.75);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+        .modal-content {
+            background-color: white;
+            padding: 24px;
+            border-radius: 12px;
+            max-width: 90%;
+            max-height: 90%;
+            overflow: auto;
+            position: relative;
+        }
+        .gallery-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 16px;
+        }
+        .message-box {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #10B981;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 110;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        /* Estilos específicos para el formulario de pago */
+        .card-form-gradient {
+            background: linear-gradient(to right, #3b82f6, #6366f1);
+        }
+        .payment-input {
+            background-color: transparent;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            transition: border-color 0.3s;
+        }
+        .payment-input:focus {
+            border-color: white;
+            outline: none;
+        }
+    </style>
+</head>
+<body class="antialiased bg-blue-100">
+
+    <!-- Header and Navigation Bar -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-3xl font-bold flex items-center space-x-2 text-red-600">
+                <span class="text-3xl font-bold text-red-600">TOYOTA</span>
+                <span class="text-sm font-light text-gray-800">Elige</span>
+            </a>
+            <div class="hidden md:flex space-x-6">
+                <a href="#vehicles-section" class="text-gray-600 hover:text-red-600 transition duration-300">Vehículos</a>
+                <a href="#offers-section" class="text-gray-600 hover:text-red-600 transition duration-300">Ofertas</a>
+                <a href="#services-section" class="text-gray-600 hover:text-red-600 transition duration-300">Servicios</a>
+                <a href="#contact-section" class="text-gray-600 hover:text-red-600 transition duration-300">Contacto</a>
+            </div>
+            <a href="#contact-section" class="bg-red-600 text-white px-6 py-2 rounded-full font-semibold hover:bg-red-700 transition duration-300 hidden md:block">
+                Contáctanos
+            </a>
+        </nav>
+    </header>
+
+    <!-- Hero Section with Title and Call to Action -->
+    <section class="hero flex items-center justify-center text-center text-white p-4 sm:p-8 md:p-16">
+        <div class="bg-black bg-opacity-50 p-6 sm:p-8 rounded-lg shadow-xl max-w-2xl">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight tracking-wide mb-4 animate-fade-in-up">
+                Descubre tu Toyota Ideal
+            </h1>
+            <p class="text-lg sm:text-xl font-medium mb-6 animate-fade-in-up-delay">
+                Calidad, confianza y un futuro más sostenible.
+            </p>
+            <a href="#vehicles-section" class="bg-red-600 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-red-700 transition duration-300 transform hover:scale-105 shadow-lg">
+                Explora Modelos
+            </a>
+        </div>
+    </section>
+
+    <!-- Featured Vehicles Section -->
+    <main class="container mx-auto px-4 py-12" id="vehicles-section">
+        <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Modelos Destacados</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <!-- Car Card 1: Toyota Corolla -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300" style="background-color: #f2e2e4;">
+                <img src="corolla.jpg" alt="Toyota Corolla" class="w-full h-48 object-cover card-image">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Toyota Corolla</h3>
+                    <p class="text-gray-600 mb-4">Eficiencia y estilo en cada kilómetro.</p>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-red-600 font-bold text-3xl">
+                            AR$<span id="price-corolla">22.000.000</span>
+                        </span>
+                        <span class="text-sm text-gray-500">Precio actualizado</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button class="w-full bg-gray-800 text-white py-3 rounded-full font-semibold hover:bg-gray-900 transition duration-300 view-details" data-car="corolla">
+                            Ver Detalles
+                        </button>
+                        <button class="w-full bg-red-600 text-white py-3 rounded-full font-semibold hover:bg-red-700 transition duration-300 open-simulator" data-car-price="22000000">
+                            Calcular Cuotas
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Car Card 2: Toyota RAV4 -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300" style="background-color: #fce8e8;">
+                <img src="rav4 de frente.jpg" alt="Toyota RAV4" class="w-full h-48 object-cover card-image">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Toyota RAV4</h3>
+                    <p class="text-gray-600 mb-4">Aventura y tecnología para tu día a día.</p>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-red-600 font-bold text-3xl">
+                            AR$<span id="price-rav4">28.500.000</span>
+                        </span>
+                        <span class="text-sm text-gray-500">Precio actualizado</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button class="w-full bg-gray-800 text-white py-3 rounded-full font-semibold hover:bg-gray-900 transition duration-300 view-details" data-car="rav4">
+                            Ver Detalles
+                        </button>
+                        <button class="w-full bg-red-600 text-white py-3 rounded-full font-semibold hover:bg-red-700 transition duration-300 open-simulator" data-car-price="28500000">
+                            Calcular Cuotas
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Car Card 3: Toyota Hilux -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300" style="background-color: #f9e1d8;">
+                <img src="hilux.jpg" alt="Toyota Hilux" class="w-full h-48 object-cover card-image">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Toyota Hilux</h3>
+                    <p class="text-gray-600 mb-4">La robustez y potencia que necesitas.</p>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-red-600 font-bold text-3xl">
+                            AR$<span id="price-hilux">35.000.000</span>
+                        </span>
+                        <span class="text-sm text-gray-500">Precio actualizado</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button class="w-full bg-gray-800 text-white py-3 rounded-full font-semibold hover:bg-gray-900 transition duration-300 view-details" data-car="hilux">
+                            Ver Detalles
+                        </button>
+                        <button class="w-full bg-red-600 text-white py-3 rounded-full font-semibold hover:bg-red-700 transition duration-300 open-simulator" data-car-price="35000000">
+                            Calcular Cuotas
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Car Card 4: Toyota Yaris -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300" style="background-color: #fcf4d9;">
+                <img src="yaris.jpg" alt="Toyota Yaris" class="w-full h-48 object-cover card-image">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Toyota Yaris</h3>
+                    <p class="text-gray-600 mb-4">Compacto, ágil y perfecto para la ciudad.</p>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-red-600 font-bold text-3xl">
+                            AR$<span id="price-yaris">18.500.000</span>
+                        </span>
+                        <span class="text-sm text-gray-500">Precio actualizado</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button class="w-full bg-gray-800 text-white py-3 rounded-full font-semibold hover:bg-gray-900 transition duration-300 view-details" data-car="yaris">
+                            Ver Detalles
+                        </button>
+                        <button class="w-full bg-red-600 text-white py-3 rounded-full font-semibold hover:bg-red-700 transition duration-300 open-simulator" data-car-price="18500000">
+                            Calcular Cuotas
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Car Card 5: Toyota Corolla Cross -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300" style="background-color: #f7e1f4;">
+                <img src="croos.jpg" alt="Toyota Corolla Cross" class="w-full h-48 object-cover card-image">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Toyota Corolla Cross</h3>
+                    <p class="text-gray-600 mb-4">Versatilidad y elegancia en un solo auto.</p>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-red-600 font-bold text-3xl">
+                            AR$<span id="price-corolla-cross">25.000.000</span>
+                        </span>
+                        <span class="text-sm text-gray-500">Precio actualizado</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button class="w-full bg-gray-800 text-white py-3 rounded-full font-semibold hover:bg-gray-900 transition duration-300 view-details" data-car="corolla-cross">
+                            Ver Detalles
+                        </button>
+                        <button class="w-full bg-red-600 text-white py-3 rounded-full font-semibold hover:bg-red-700 transition duration-300 open-simulator" data-car-price="25000000">
+                            Calcular Cuotas
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Car Card 6: Toyota SW4 -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300" style="background-color: #d8e1f9;">
+                <img src="sw4.jpg" alt="Toyota SW4" class="w-full h-48 object-cover card-image">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Toyota SW4</h3>
+                    <p class="text-gray-600 mb-4">Lujo y capacidad para toda la familia.</p>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-red-600 font-bold text-3xl">
+                            AR$<span id="price-sw4">45.000.000</span>
+                        </span>
+                        <span class="text-sm text-gray-500">Precio actualizado</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button class="w-full bg-gray-800 text-white py-3 rounded-full font-semibold hover:bg-gray-900 transition duration-300 view-details" data-car="sw4">
+                            Ver Detalles
+                        </button>
+                        <button class="w-full bg-red-600 text-white py-3 rounded-full font-semibold hover:bg-red-700 transition duration-300 open-simulator" data-car-price="45000000">
+                            Calcular Cuotas
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Car Card 7: Toyota Prius -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300" style="background-color: #d8f9e1;">
+                <img src="pruis.jpg" alt="Toyota Prius" class="w-full h-48 object-cover card-image">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Toyota Prius</h3>
+                    <p class="text-gray-600 mb-4">El híbrido original, más eficiente que nunca.</p>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-red-600 font-bold text-3xl">
+                            AR$<span id="price-prius">31.200.000</span>
+                        </span>
+                        <span class="text-sm text-gray-500">Precio actualizado</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button class="w-full bg-gray-800 text-white py-3 rounded-full font-semibold hover:bg-gray-900 transition duration-300 view-details" data-car="prius">
+                            Ver Detalles
+                        </button>
+                        <button class="w-full bg-red-600 text-white py-3 rounded-full font-semibold hover:bg-red-700 transition duration-300 open-simulator" data-car-price="31200000">
+                            Calcular Cuotas
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Car Card 8: Toyota Fortuner -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300" style="background-color: #f9d8e1;">
+                <img src="fortuner.jpg" alt="Toyota Fortuner" class="w-full h-48 object-cover card-image">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Toyota Fortuner</h3>
+                    <p class="text-gray-600 mb-4">Poder y robustez para cualquier camino.</p>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-red-600 font-bold text-3xl">
+                            AR$<span id="price-fortuner">42.500.000</span>
+                        </span>
+                        <span class="text-sm text-gray-500">Precio actualizado</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button class="w-full bg-gray-800 text-white py-3 rounded-full font-semibold hover:bg-gray-900 transition duration-300 view-details" data-car="fortuner">
+                            Ver Detalles
+                        </button>
+                        <button class="w-full bg-red-600 text-white py-3 rounded-full font-semibold hover:bg-red-700 transition duration-300 open-simulator" data-car-price="42500000">
+                            Calcular Cuotas
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Car Card 9: Toyota Sienna -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300" style="background-color: #e2f4f7;">
+                <img src="sienna.jpg" alt="Toyota Sienna" class="w-full h-48 object-cover card-image">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Toyota Sienna</h3>
+                    <p class="text-gray-600 mb-4">La minivan perfecta para la familia.</p>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-red-600 font-bold text-3xl">
+                            AR$<span id="price-sienna">38.700.000</span>
+                        </span>
+                        <span class="text-sm text-gray-500">Precio actualizado</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button class="w-full bg-gray-800 text-white py-3 rounded-full font-semibold hover:bg-gray-900 transition duration-300 view-details" data-car="sienna">
+                            Ver Detalles
+                        </button>
+                        <button class="w-full bg-red-600 text-white py-3 rounded-full font-semibold hover:bg-red-700 transition duration-300 open-simulator" data-car-price="38700000">
+                            Calcular Cuotas
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Price Update Button -->
+        <div class="text-center mt-12">
+            <button id="update-prices" class="bg-gray-800 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-900 transition duration-300 transform hover:scale-105 shadow-lg">
+                Actualizar Precios
+            </button>
+        </div>
+    </main>
+
+    <!-- Offers Section -->
+    <section id="offers-section" class="bg-gray-100 py-16 px-4 md:px-8 lg:px-16 rounded-xl shadow-lg m-4 md:m-8 text-center">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8">Ofertas Exclusivas</h2>
+            <div class="bg-red-600 text-white p-8 rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-300">
+                <h3 class="text-3xl font-bold mb-4">¡Financiación 0% Interés!</h3>
+                <p class="text-lg mb-6">Aprovecha nuestra promoción especial para el Corolla Cross y llévatelo con una financiación sin intereses durante los primeros 12 meses.</p>
+                <a href="#contact-section" class="bg-white text-red-600 px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition duration-300">
+                    Más Información
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services-section" class="bg-white py-16 px-4 md:px-8 lg:px-16 rounded-xl shadow-lg m-4 md:m-8">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center text-gray-800 mb-12">Nuestros Servicios</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="bg-gray-100 p-6 rounded-xl shadow-lg text-center transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="text-5xl text-red-600 mb-4">⚙️</div>
+                    <h4 class="text-2xl font-bold text-gray-800 mb-2">Mantenimiento y Taller</h4>
+                    <p class="text-gray-600">Servicio técnico oficial con repuestos originales para mantener tu Toyota como nuevo.</p>
+                </div>
+                <!-- Service Card 2 -->
+                <div class="bg-gray-100 p-6 rounded-xl shadow-lg text-center transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="text-5xl text-red-600 mb-4">📄</div>
+                    <h4 class="text-2xl font-bold text-gray-800 mb-2">Financiamiento Flexible</h4>
+                    <p class="text-gray-600">Opciones de crédito y financiamiento a tu medida para que el coche de tus sueños sea una realidad.</p>
+                </div>
+                <!-- Service Card 3 -->
+                <div class="bg-gray-100 p-6 rounded-xl shadow-lg text-center transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="text-5xl text-red-600 mb-4">🛡️</div>
+                    <h4 class="text-2xl font-bold text-gray-800 mb-2">Seguro y Garantía</h4>
+                    <p class="text-gray-600">Protege tu inversión con nuestras pólizas de seguro y garantía extendida oficial.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section id="contact-section" class="bg-white py-12 px-4 md:px-8 lg:px-16 rounded-xl shadow-lg m-4 md:m-8">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Agenda tu Prueba de Manejo o Consulta</h2>
+            <form id="contact-form" class="max-w-xl mx-auto space-y-6">
+                <div>
+                    <label for="name" class="block text-gray-700 font-semibold mb-2">Nombre Completo</label>
+                    <input type="text" id="name" name="name" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-red-600 transition" required>
+                </div>
+                <div>
+                    <label for="email" class="block text-gray-700 font-semibold mb-2">Email</label>
+                    <input type="email" id="email" name="email" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-red-600 transition" required>
+                </div>
+                <div>
+                    <label for="phone" class="block text-gray-700 font-semibold mb-2">Teléfono</label>
+                    <input type="tel" id="phone" name="phone" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-red-600 transition" required>
+                </div>
+                <div>
+                    <label for="message" class="block text-gray-700 font-semibold mb-2">Mensaje</label>
+                    <textarea id="message" name="message" rows="4" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-red-600 transition" required></textarea>
+                </div>
+                <button type="submit" class="w-full bg-red-600 text-white py-3 rounded-full font-bold text-lg hover:bg-red-700 transition duration-300">
+                    Enviar
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Modal para la Galería de Fotos -->
+    <div id="gallery-modal" class="modal-overlay hidden">
+        <div class="modal-content relative flex flex-col items-center">
+            <button id="close-gallery-modal" class="absolute top-4 right-4 text-gray-800 text-3xl font-bold hover:text-red-600 transition">
+                &times;
+            </button>
+            <h3 id="modal-title" class="text-3xl font-bold text-gray-800 mb-4"></h3>
+            <div class="relative w-full max-w-4xl">
+                <img id="modal-image" src="" alt="Auto en detalle" class="w-full rounded-lg shadow-xl mb-4">
+                <div class="gallery-nav">
+                    <button id="prev-image" class="bg-white text-gray-800 p-2 rounded-full shadow-lg hover:bg-gray-200 transition">
+                        &lt;
+                    </button>
+                    <button id="next-image" class="bg-white text-gray-800 p-2 rounded-full shadow-lg hover:bg-gray-200 transition">
+                        &gt;
+                    </button>
+                </div>
+            </div>
+            <p id="modal-description" class="text-lg text-gray-600 text-center"></p>
+        </div>
+    </div>
+
+    <!-- Modal para el Simulador de Pago (Actualizado con lista desplegable) -->
+    <div id="simulator-modal" class="modal-overlay hidden">
+        <div class="modal-content relative flex flex-col items-center max-w-lg">
+            <button id="close-simulator-modal" class="absolute top-4 right-4 text-gray-800 text-3xl font-bold hover:text-red-600 transition">
+                &times;
+            </button>
+            <h3 class="text-3xl font-bold text-gray-800 mb-6">Simulador de Cuotas</h3>
+            <div class="w-full space-y-4" data-price="">
+                <div class="bg-gray-100 p-4 rounded-lg">
+                    <p class="text-gray-700 font-semibold">Precio del Auto:</p>
+                    <p id="display-car-price" class="text-2xl font-bold text-red-600 mt-1"></p>
+                </div>
+                <div>
+                    <label for="loan-term" class="block text-gray-700 font-semibold mb-2">Plazo en Cuotas (meses)</label>
+                    <select id="loan-term" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-red-600 transition">
+                        <option value="1">1 Cuota (0% Recargo)</option>
+                        <option value="2">2 Cuotas (3% Recargo)</option>
+                        <option value="3">3 Cuotas (5% Recargo)</option>
+                        <option value="9">9 Cuotas (18% Recargo)</option>
+                        <option value="12">12 Cuotas (25% Recargo)</option>
+                    </select>
+                </div>
+                <button id="calculate-payment-btn" class="w-full bg-red-600 text-white py-3 rounded-full font-bold text-lg hover:bg-red-700 transition duration-300 mt-4">
+                    Calcular Cuota Mensual
+                </button>
+                <div id="results" class="bg-gray-100 p-4 rounded-lg hidden">
+                    <p class="text-gray-700 font-semibold">Recargo Total:</p>
+                    <p id="display-interest" class="text-xl font-bold text-gray-800 mt-1 mb-2"></p>
+                    <p class="text-gray-700 font-semibold">Total a Pagar:</p>
+                    <p id="display-total-cost" class="text-xl font-bold text-gray-800 mt-1 mb-2"></p>
+                    <p class="text-gray-700 font-semibold">Valor de la Cuota Mensual:</p>
+                    <p id="display-monthly-payment" class="text-2xl font-bold text-red-600 mt-1"></p>
+                    <button id="proceed-to-payment" class="w-full bg-green-500 text-white py-3 rounded-full font-bold text-lg hover:bg-green-600 transition duration-300 mt-4">
+                        Proceder al Pago
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal para el Formulario de Pago (Actualizado) -->
+    <div id="payment-modal" class="modal-overlay hidden">
+        <div class="modal-content relative flex flex-col items-center">
+            <button id="close-payment-modal" class="absolute top-4 right-4 text-white text-3xl font-bold hover:text-gray-200 transition">
+                &times;
+            </button>
+            <div class="w-full p-6 card-form-gradient rounded-xl shadow-lg text-white">
+                <h3 class="text-3xl font-bold mb-6 text-center">Datos de la Tarjeta</h3>
+                <form id="payment-form" class="space-y-6">
+                    <div>
+                        <label for="card-number" class="block text-gray-200 font-semibold mb-2">Número de Tarjeta</label>
+                        <input type="text" id="card-number" class="w-full p-3 rounded-lg payment-input" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                    </div>
+                    <div>
+                        <label for="card-name" class="block text-gray-200 font-semibold mb-2">Nombre en la Tarjeta</label>
+                        <input type="text" id="card-name" class="w-full p-3 rounded-lg payment-input" placeholder="JOHN DOE" required>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="expiry-month" class="block text-gray-200 font-semibold mb-2">Mes de Vencimiento</label>
+                            <input type="text" id="expiry-month" class="w-full p-3 rounded-lg payment-input" placeholder="MM" maxlength="2" required>
+                        </div>
+                        <div>
+                            <label for="expiry-year" class="block text-gray-200 font-semibold mb-2">Año de Vencimiento</label>
+                            <input type="text" id="expiry-year" class="w-full p-3 rounded-lg payment-input" placeholder="YY" maxlength="2" required>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="cvv" class="block text-gray-200 font-semibold mb-2">Código de Seguridad (CVV)</label>
+                        <input type="password" id="cvv" class="w-full p-3 rounded-lg payment-input" placeholder="CVV" maxlength="4" required>
+                    </div>
+                    <button type="submit" class="w-full bg-white text-blue-600 py-3 rounded-full font-bold text-lg hover:bg-gray-200 transition duration-300">
+                        Confirmar Pago
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Message Box -->
+    <div id="message-box" class="message-box"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const galleryModal = document.getElementById('gallery-modal');
+            const simulatorModal = document.getElementById('simulator-modal');
+            const paymentModal = document.getElementById('payment-modal');
+            const messageBox = document.getElementById('message-box');
+
+            // Data para la galería de autos. Reemplaza los enlaces con tus propias URLs.
+            // Para que la imagen se vea, la URL debe ser un enlace a una imagen que ya esté en internet.
+            // No funcionará con archivos de tu computadora como 'C:/Users/tu_usuario/Desktop/mi_imagen.jpg'.
+            const carDetails = {
+                'corolla': {
+                    title: 'Toyota Corolla',
+                    images: [
+                        'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxISEBUPEBAVFRUVFRUWFRUYFRUVFRUVFxUWFhUWFRYYHSggGBolHRUVITEhJSkrLi4uFx8zODMtNygtLisBCgoKDQ0NDw0NDysZFRktNy03NysrLS0rLSsrKy0rKysrKystKysrKysrKysrKysrKysrKysrKysrKysrKysrK//AABEIAKgBLAMBIgACEQEDEQH/xAAcAAABBQEBAQAAAAAAAAAAAAAAAQIDBQYHBAj/xABNEAABAwIDAwYJCAYJAwUAAAABAAIDBBEFEiEGMVETQWFxgZEHFCIyUpOhsdEVQlRicpLB0iNTgqKywhYXMzRDc4PD8CRjozVElOLx/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAH/xAAVEQEBAAAAAAAAAAAAAAAAAAAAEf/aAAwDAQACEQMRAD8A46i6ZdLdUOui6bdF0DroumpUDgU4FNShBICnBRhPCB10FIhAXTSUpTCgCkugpEAlukQgW6EiECpLoSIFSXQU1At0XSJECoSIQKhIhAqEiECoSIQKhNui6ByS6S6ECIQhAqEgTggEoQE4IAJQlATg1AgTwljiLjYakrYeC2VpxARtY0jI8l5bd2haLsv5g16zfXmADLmhmuGmGUEi4BjeCRxAtqFIMJqfos/qJfyrtm2kLXVbXG94obXBsfKJcRca2PkaLIuidzvcetzj+KDAnB6n6LP6mX8qY7CKn6LP6mX8q3LqNnO0HsCkcXem/wC8fig587DZxvp5h1xSD+VQSQub5zHDraR710QzyjdNIOp7h+KYcSnG6eX1j/ig5xnHEd6cugSYpKd7y77Vnj94FeaSoY7z4IHdcEXva0FBiEWWtmhpnb6WMfZMrPYH2Xgmo6a/mvb1Sg+xzD70FCUK2+T4CdKgt+3Ff2xucfYnx7OyvbnidG/oz5H/AHZA32HnQUqSy9VXRyROyyxuYeYOBbfqvvHSFCWoI7JFJlRlQRpFJlSZUDEJ9kWQMQnZUWQNSJyQoESFKUhQCEIQCEIQATwmhPCAATgEALdbDbAeOATVMvIxG5aBblHgfO10a3hoSegWJDEtCeAu80ngzwcb45n9LpZNexpAU9Z4L8LfG5sUUkTy0hsgkkJabWByucQer3b0HCA7k2F4846N6APOd36DpueYLV+BinJr3v5hEW9rpI/ylZTGqd8cz6eRuV0b3RlvDIcoA6NLjje/Ot54IGFrpZALgOiaPrEZnO6t49iDabRxOdUTniAB2Bg/BUBw9/BabGcHq5ZTJS1EEcbhctljL3ZiSSbteNNRbqXnZs1iHPWUvZTvP++FBnzhj004U9aT+i+IX0rKfqFM8/76adma8b6uHspXD3zK0ZaXCn8yr58OkHzVu4tn6v580LuqB7P94p3yFON72dWQ/mKUczmp3DmK8slxvXVnbPk+cG9gIXkn2SzcO5KOS1ktgqOolJO9dmqNhCd2VU9T4PHE/wBnGf2iP5UHJZC4HUq6wXGctmuJA7wtfX+DaR2rGW6nD8bKmm8G9aPNjv8AtR/mQXtJiIezI6zmHe1wD2Hra64Xkr9mYJfKhPIu4Xc+E+98f7w6AqmDZHFIXeRTkjhnjI/iV9Q01a3+0pJRx0zDvbdBj8RwyWBwbMwtv5rtCx/2HjR3vHPZeSy6hGxzmlj4XAO85j4yWO6wRa/SNRxWaxnZpgu+BwYRa8MjrA3NhyUrt9zYZXa67ydEGTypC1TyxOaS1zS0jQgggg9IO5MIQRlqSylsksgjskIUhCaQgjITVIQkIQRlInkJpQNQgoQCEIQKFIEwJ7UD2hesYpUMa1jC0tabgFrS4C1spcRct4a6LzMUrUFxSbQSgawSX4s1VrRbWPa9gJmaSdGuzsDrakA3XmwTYipq8rrtihIDuUdZxdfcGsBuSBxtv6Ff4rsJGDTw00jnSiRrpJHnRsLQcxDBoCTlsN542BsFJBgtRiOITShuVpeS6R2rR5IDAL+eQAD2a2XXaLZuKkpImw3+te13Ei5J6dE3CaZkLGwxNNh2ucTvJ4kq/qiHBreZo14F3R0BQUzZQDvG4c/QFY08o4jvVFths02rpnRsa0Siz4ydBnbewJ5rgubfmvfmWHw/ZqnEghbWATl2QRzxyQPc/MWZGvYXRucXAt0O9B2VgBCfyB5rjq0XDcTwqrhrRTsEkL2s5W7ZTIXNLTlA5xdwLCb2voN11LT44Y3NM9dVXcR5MT+Y8+YPa0aWNiLnQHLqVYO1mJ/EpOSdwXFMSxTFoA2WCtqZ4JLGKZji+4JsAc4Ive7S0i4IINzqfIdvMXjPl1U7bb89PAR2nk/xUHdDTngk8WPBcWh8KOJjXl4nD61N+LSF64vC7iA3spHD/Lmae8SH3IOvikKd4hdcri8MtUPOo6c9Usrfe0r1x+GaXnw1pHFtV+BjQdGfhh5l5pMNcOZY+Lwyt+fhsw+zLE732Xpj8MdL8+hrB1MicPZIgvnwEbwhrRwVS3wr4Y4eW2pZ9qnd/LdRP8JOEE/3hzeuCcfyIL4NbztHcl8Whdo6Np6wqFu3uEu3VzB1tkb72p52xww7q+Dtdb3hB7azY+hn8+BmgsPJGg4DnAVNW+CmkdqwFvU5w95IXsG2NCN1fT+tb8V6oduqDnrqf1rPigwWM+CeVgLqd7iR819iD1OaNO5ZSo2LrWf4Ga3ouaT3Eg+xdzj25w/6fTeuj+KV21mFu1dW0h6TNFf+JB84VNI+N2WRjmO4OaWnuKgIX0TX4pgkzSyWro3NO8GeIjuJK5vtXsjQFrp8MxCneG2zQmZjjruDHX3nmad6DnhCYQpSmOCojKYVIVGUDUiChAIQgIHBSNTGqRqCRoWj2U2cfVPzub+hZmLzmaCbcwbfNa5FyBa19brPNXQ9lqDkKdr3iz5Rn1GrWOtlHRcNDj1gcyDR+NskjNhKxzbDK7JkIBcPIyPIFrWI6Lcyp8P/ALaR32W9gF/xUwks09JJ7yvDSzhuZ7jYXJJ6Bv8AYgvIdo+QnDPJygeUPnncHFv2R7Qezb8uOY6cfgvmbEcSfJUuqW3zZrt36Abhbp5x0ld12exDlKaJ4OmQDsGg9llBpo5Vmtsdk3VFqmldadpzgZrAuA0c2+gfoN+mis21C91PWtAu5wAAuSTYAdJQUW07KfEqdgqozBO0C4e0tdG9wHKMGcWkZe+rbjnuLkHNjwfU5ljc+vpJWBwc6J0nJucNPJJuS3QbgL6uuTcW39RtxQwgCWdouLi5Y3MCLggPcCQeIChg28w+XyWAP7Iz2b9VRSbIYcygklpHVtLNSSB2SnMjeUa5zi7UkBr7hxaTcXDW8LK0p9iqflOVj5cN9Dlo3R25rBrwdOtW9K6GcZm4YCPSfFEwdmYXK9D9n6N2rqGD7jfwaoM9iGwsZsYzl8q5zQcqTut5bfLbuHzlWVOzFKX8lLTxNltdv6N0Ynbpd8RGU3FxmbzbxotszZyjHm07W/ZLm/wkLzybGUTnMcYnXY4OZ+mns1wvqBnsN57ygyEOwGGy/wCHJGTuLJnOaerlM1upeeo8EFMdY6uZvQ5kbx+6Grf1GDsYC5jgy5uQ4+Se/cq75djiOSV7SNAC05vdvHtQYGbwQTD+zrozwBjkZ7Q53uVdU+C7Em+ZJC8f57we58dvauw01fDILxysd1OF+5ei19yDgtRsPi0e6mc77D4HfzgqhbVSxyiGfyTmyHOC0sffc+4uB2cy+mmsWK8JOwgronTQACoaBpoBJl8255njcDzjQ/NLQx2Hw4eRnDop4wwHNy+SUuOUOBjzjJa7iBY3DfON7qlx5tLE3PHJEXA2dE1wkuy4byjHalou5vkuJuLkWtY5FmHyRyHl6WVrgdWujcAHBwdw3HLYjg4qTDMKklfyMcby6QgF2UtsL3IHRfKbndlB0F1RYUcU9QM8VNdp9GB8tuFy1hF7W4L2R7MVrv8A2ru2mt/EwLvOymDNpKVkLQAT5TrCwzEDQDmAAAA5lcZVB86s2GrXf4FuuOAe8qX+r6o+cY29YaD+60rv80F1m8fj1DGjW1zrYdF+CDjk2wZABEhdd2UZWlziQSDZgFyLgi+i9smzkeEvglq5Iy95c6WE38iLM6Np8kh7/KzPs21+RtfULqTamqsGtELQObxir3cBYABeZ2EPldmqYKGY6AF/KvIte2srXeke88VRxHH6J0NTLE4WLXm4HmgmziGnnaL2B5wFWOC694SdiJ5ia+BjMwa1r4Y7+YxoDXMuBci1rADS3DXkbwghIUbgpXhRuQRlInFNQCUBLZKECtUjQmtUrAguNlaOOWrjZMLx5gXD0tQA09BcW36Lrpe0zwC13OS7uGUfFcjinMZY5uhEsZ7iXe9oXSNp6q5Z+17SCg8b51ntpq0th5Jp1ldY/ZGrvwHUSvc6dZ7E5WuqmtkNmNAaT6Jfc5z0C7SegIPBQ0+fyLEAuy34Otpfp1XTPB7Wf9G1hOrSR+A9gCxGH3EvJFti1zZOa+eN5bLfqDy48MquNhau3KMv86/eNPcUHSRULLeEDGCynEbXWLzr9kf8v2K3jlXP9u6jlJxFf0WfeOvvKgmwGlgztfUQcruOUus1umjQ21rDTpK6Rhu0kULf0UXJWsA1rWew/wD4sBh7OdXEbVR0Gn2wJHnG/S1o9oXqG0rjzBYOnVi19hcnQb+pBqZNpWtBc8hoHPr3LBY/4W5nZo8PhvbQyHzew/O7LdZWL222kMjzTxu8kaP1t+z8e7islfS2vrWqDU1WKYrVkmSpLejOGd1tT2lV7MIrmuzsm8o7yJTc9d96pg08XesapWF/M6XskCotZI8SvqSem8R96gix6tbueezL/KvK2SX06jsdf8V0HwZxNdROzAEid+8fUjQY9m2mIN3TvH7Th7nKdnhGxIbql335Pzrqho4/Qb3JpoY/QHcoOWv8I2IO86Ynrc/8yWLwh1oNw/8Aed8V044dF+rb3JhwqH9U3uQYKPwrYkNBKT7fwUv9auJ+m7/n7K2hweD9SzuTTgdP+pZ3BBjXeEvFXfOk7M34BVv9OMREmcXBvcgte4u+0SblXe3tKynjikga1jjIRcNvpkdpbnWOdisx3vB/0h8EG9wbwskEMq4LfXbf2t3j2roWF41BUMEsT2uaepfO81Q528jsjt+CudhcXMFSIy6zZNLbgHc2h47uvLwQdax7CCby4fXTU8n6vM50Djb0T5m7m06FyHEa2SZ7zUMa2djy2UtAGY6g5gDbMC06jffoXUquUlu9cmq/7zUf5rv4j8VR53hRFTOCiKCIpqe5NQPslATrJQEAFIwJGtUrGoPRSwhzZAd4jcWfb0YO4PJ7Fqq95e2N/pRsPexqykU7I/Kewu0c0a2tmaWOv2O9i2+zVZGKaIOGuRoB36DyfwQUvJO4FUM1A+V8pbl0fksXBpJDRoL89g4258psui1WQnRc9ne4PqMoDg6oc0tPEP8AJI4EXtfg48UHronuDDPq2amHltLfKItydy128PY8A9MZv5wT9lYzG8+SbEWDuZxabWHUHD7wVLHWSzSBhu7KLAC5OUHUcdBmPRZXGGvkEjHkHk5MwjdbyTl3gHdfyPYg3cEul1zyum5SsaTzvc7uBPvWw5X9G4/VPuXP6ku5cZXWOpve2+4Op3INvRN0CtYWrC4ftA+J1pXB7BbNeweATYloG+1tx6ON1v6a17Kj2U7Fnducd5GLkmHy3adXT2XHbbpWpfZkbnnmBN+YW51xTGsQNRO6XmuQ3obzd+p7VB5WAnXX7ub3p+X/AJyYSNZ1fet7ylI+r/5B8UDgOgerQS3iztY4e5I2/Nm7JWqQOdxk9aPgoIvI/wC1/wCULZbEbWU1LTOhmz5jK54ytDhYtYBrcc7SsoC7/u/faUt3cJf3T+CDpY8IVDxl9WPzJ39YNB6cvqv/ALLmJJ4S/dak14S+rag6h/WBQenJ6o/FL/T6g/WSeqPxXL9eEnqmoueEnqmIOof07oP1z/VOR/Tqg/XO9U/4Ll4J4SepYgh3oyeqag1u3O0VNUxRsglLnNkubtezTI4XuRxIWNLhxHrCn2d6Mn3GhJldwf8AuhAzMOI++5RB9nZmmxBBBudCNRvUxJ+t95qidfNz94JQdgoasS0zJR85oPVoNO5czm/vE/8AmyfxFbHYWfNRFpP9m9zeOnnfzexYqCTO6SS1szy7vJP4qhXKJyncFE4IISm2UhCSyD05ECNSIQIGKRrEgKkaUHooJXMlicBoJosxtezc4v1A7lc7KQxS0kQln5MjOBdjiCM5t5Q0CoJKrk2OOmotqL63Dm9WrVQRVcjbBsjgBuAcQB2IOwQbMFwuysDhzZTmHtIHtWRxFvIOqqdzQ9zamJwfe1s7DJezSQb8mBa/Os3h+Kz8o20huXAXGjrX11Fir6ijbPXiKpcX+MtawOcdeUaW8nrxIaGA/XQVBrcri5gDbA6jS5eCD3hxHerTBJjIRTg6MLZGtvpmMeWS1+ewJ7DxVdtJhRpZHU5Nywm5ve7bnIei7SDbpXo2YqWQ1rJJyQxodewvrlIbfhqUHQcGoxnaJR5BIDri4ynQnsvfsVTimwL5m8lTGNlZTl7J4Xy5Hzsv+injzkCzgebTW17hX0G1mHc89utj/wAAVFjHhApH5WyRU9S1oAa6RpzC3S5p9yDDu2BxASZqijmyk3c5gExPG3JE7+K0wqJGefDKz7cUjP4mhSN25w/caSNo4NNvdGvVHtXhXz8Ne6/1ni/cwII34vFNDLSzF8fKRuYHtAcW3G8tO8b79qzJ2Bc7WmqaWb6rnSQv+4649q21LtphDCCMNn0IdYue5uYbjlJsbHXUL2yeEPCnA3wt7jzAxQ69rig5fU7H1zCQcPv0tcx1+qxuqybAK2//AKfOP9CQ+0NW5xbbmdxIo6SGmZraxMjz2GzAf2Vln7eVp31U3Y7L/DZBVnAqz6BN6iX4JpwWq+gTepmVqNvK3mq5/WH4r2U21uJSNzNrJgNd8rh3KDOfI9T9Bl9VMj5IqPoMvq5lqTtLin06X1z0n9I8U+nTeuegy3yVP9Cl9XKj5Kn+hS+rlWnO0OKfTpfXSI+X8T566X10iDMfJM/0KX1cvwR8k1H0KX1cq03y5iX06X10ihq9osQjZnNZMRz2mk70FAMGqfoM3q5vgnDAqvmoJ/VTfBWUO19Y6/8A1s4IGgM0mvVqg7V1tr+Nzn/Wk+KDwDZytO7Dqj1E/wAE8bL1/NhlT/8AHn+CmdtfWbjUzjrlk09qjO1tX9Jm9bJ+ZBLHsdiR3YZP2wPHvXrp9g8RNs9A5uvnPIjAHSL37lWnaipO+om9a/8AMpqHaKsL/wBFUzB2/WRxFhxBJBHWEGtjpY8NppGSTNdJJ5TgwHk2Boy5WE6vdcjU9G7nxtFTER3yutcAu+ZmOYgNNt9gecrb0u3EvJtbU0cMr27nizR15baHqsvNju1ZqYTCYGMFw4EcxB3jXQ2uO1UZNzFE5i9TlE5B5yxNyKchNsgiLim5ilSIEznigvPFLZLZBFJdwsTovOac8V7cqC1BXgOabjQjnTvGHkglxuNQb6g8Rw3BewsUboboPYK6OTO+dz+Vdck+cHO1JJO8XOq82IVucBrRZoA/aIFsxXlfCeYFRuYeBQMKEtkigFJy7/Td3lRoQScu/wBN3eUeMP8ATd94qNCCUVL/AE3d5UbnEm53pEIFBXtjxN4FtNOxeFCCybi7uHtUgxg84KqUILpuMD/gUrcWbxVAhUaNuJN4hSGsa4WNiDoR0LMJQUHorKbIdNW8x4dB6VCJCjlTxTFA57id5umoSg9CBY2Fxs0XJWiw6lEbdTdx3n8B0KlhrMu5oHVdTjECqLxzgo3FVPj6Xx1BYOKiK8oqkeMoPQU1Q8sl5RAhS2TbpQUDgE8NTAntQPDE9saaCpGlAghCOQClCcEHnNME00i9YKVB4TRhRPoOkqyIRZBUuw3pKacN6SraySyCp+TekpPk7pVvZGVBT/J/Sj5P6VcZUZUFP8n9KPk8q4yoyoKj5PR4grfKjKgqPEE7xBW2VGRBU+IJfEOhWuVKGoKsUA4JfEBwVnlS5UFb4gOCPEBwVlZFkFcKEcEeIhWGVFkHg8SCQ0oXtKY5B5DThN5EL0lNIQQcmjIpCmoI7pUIQPCc0oQglCkahCCQJQUIQKCi6EIFQhCoEl0IQLdIhCBUIQgEXQhAIQhQKkQhUKhCFAIQhAiVCEAkQhAwpjkIQRlMcUIQRlIhCD//2Q==',
+                        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgih2fUxVWlm_ugeLIwZkz0YqbiAEuzdDY1g&s',
+                        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6uIpGjqNLOb8eUYZL_4dB1dKUsNzcAeyqsg&s'
+                    ],
+                    description: 'El sedán que combina a la perfección la elegancia con un rendimiento eficiente. Ideal para la ciudad y la carretera.'
+                },
+                'rav4': {
+                    title: 'Toyota RAV4',
+                    images: [
+                        'data:image/jpeg;base64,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',
+                        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1ByXTPyJLTsbX8DZxHcwSdFZLW7Y7AqwkQA&s',
+                        'data:image/jpeg;base64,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'
+                    ],
+                    description: 'Aventura y tecnología para tu día a día.'
+                },
+                'hilux': {
+                    title: 'Toyota Hilux',
+                    images: [
+                        'https://placehold.co/1000x600/F06292/FFFFFF?text=Hilux+Delantero',
+                        'https://placehold.co/1000x600/F06292/FFFFFF?text=Hilux+Interior',
+                        'https://placehold.co/1000x600/F06292/FFFFFF?text=Hilux+Trasero'
+                    ],
+                    description: 'La robustez y potencia que necesitas.'
+                },
+                'yaris': {
+                    title: 'Toyota Yaris',
+                    images: [
+                        'https://placehold.co/1000x600/FFC107/FFFFFF?text=Yaris+Hatchback',
+                        'https://placehold.co/1000x600/FFC107/FFFFFF?text=Yaris+Interior',
+                        'https://placehold.co/1000x600/FFC107/FFFFFF?text=Yaris+Trasero'
+                    ],
+                    description: 'Compacto, ágil y perfecto para la ciudad.'
+                },
+                'corolla-cross': {
+                    title: 'Toyota Corolla Cross',
+                    images: [
+                        'https://placehold.co/1000x600/9C27B0/FFFFFF?text=Corolla+Cross+Delantero',
+                        'https://placehold.co/1000x600/9C27B0/FFFFFF?text=Corolla+Cross+Interior',
+                        'https://placehold.co/1000x600/9C27B0/FFFFFF?text=Corolla+Cross+Trasero'
+                    ],
+                    description: 'Versatilidad y elegancia en un solo auto.'
+                },
+                'sw4': {
+                    title: 'Toyota SW4',
+                    images: [
+                        'https://placehold.co/1000x600/1E88E5/FFFFFF?text=SW4+Delantero',
+                        'https://placehold.co/1000x600/1E88E5/FFFFFF?text=SW4+Interior',
+                        'https://placehold.co/1000x600/1E88E5/FFFFFF?text=SW4+Trasero'
+                    ],
+                    description: 'Lujo y capacidad para toda la familia.'
+                },
+                'prius': {
+                    title: 'Toyota Prius',
+                    images: [
+                        'https://placehold.co/1000x600/27A593/FFFFFF?text=Prius+Hibrido',
+                        'https://placehold.co/1000x600/27A593/FFFFFF?text=Prius+Interior',
+                        'https://placehold.co/1000x600/27A593/FFFFFF?text=Prius+Trasero'
+                    ],
+                    description: 'El híbrido original, más eficiente que nunca.'
+                },
+                'fortuner': {
+                    title: 'Toyota Fortuner',
+                    images: [
+                        'https://placehold.co/1000x600/FF5722/FFFFFF?text=Fortuner+Delantero',
+                        'https://placehold.co/1000x600/FF5722/FFFFFF?text=Fortuner+Interior',
+                        'https://placehold.co/1000x600/FF5722/FFFFFF?text=Fortuner+Trasero'
+                    ],
+                    description: 'Poder y robustez para cualquier camino.'
+                },
+                'sienna': {
+                    title: 'Toyota Sienna',
+                    images: [
+                        'https://placehold.co/1000x600/9E9E9E/FFFFFF?text=Sienna+Delantero',
+                        'https://placehold.co/1000x600/9E9E9E/FFFFFF?text=Sienna+Interior',
+                        'https://placehold.co/1000x600/9E9E9E/FFFFFF?text=Sienna+Trasero'
+                    ],
+                    description: 'La minivan perfecta para la familia.'
+                }
+            };
+            
+            let currentImageIndex = 0;
+            let currentCar = '';
+
+            // Funciones para los modales
+            function openModal(modal) {
+                modal.classList.remove('hidden');
+            }
+            function closeModal(modal) {
+                modal.classList.add('hidden');
+            }
+
+            // Mensajes de notificacion
+            function showMessage(message, duration = 3000) {
+                messageBox.textContent = message;
+                messageBox.style.display = 'block';
+                setTimeout(() => {
+                    messageBox.style.opacity = 1;
+                }, 10);
+                setTimeout(() => {
+                    messageBox.style.opacity = 0;
+                    setTimeout(() => {
+                        messageBox.style.display = 'none';
+                    }, 500);
+                }, duration);
+            }
+
+            // Galeria de fotos
+            document.querySelectorAll('.view-details').forEach(button => {
+                button.addEventListener('click', (event) => {
+                    currentCar = event.target.dataset.car;
+                    currentImageIndex = 0;
+                    updateGallery();
+                    openModal(galleryModal);
+                });
+            });
+
+            document.getElementById('prev-image').addEventListener('click', () => {
+                currentImageIndex = (currentImageIndex - 1 + carDetails[currentCar].images.length) % carDetails[currentCar].images.length;
+                updateGallery();
+            });
+
+            document.getElementById('next-image').addEventListener('click', () => {
+                currentImageIndex = (currentImageIndex + 1) % carDetails[currentCar].images.length;
+                updateGallery();
+            });
+
+            function updateGallery() {
+                const car = carDetails[currentCar];
+                document.getElementById('modal-title').textContent = car.title;
+                document.getElementById('modal-image').src = car.images[currentImageIndex];
+                document.getElementById('modal-description').textContent = car.description;
+            }
+
+            document.getElementById('close-gallery-modal').addEventListener('click', () => {
+                closeModal(galleryModal);
+            });
+
+            // Simulador de pago
+            document.querySelectorAll('.open-simulator').forEach(button => {
+                button.addEventListener('click', (event) => {
+                    const price = event.target.dataset.carPrice;
+                    document.getElementById('display-car-price').textContent = `AR$ ${parseInt(price).toLocaleString('es-AR')}`;
+                    document.getElementById('simulator-modal').dataset.price = price;
+                    document.getElementById('results').classList.add('hidden');
+                    openModal(simulatorModal);
+                });
+            });
+
+            document.getElementById('close-simulator-modal').addEventListener('click', () => {
+                closeModal(simulatorModal);
+            });
+
+            document.getElementById('calculate-payment-btn').addEventListener('click', () => {
+                const price = parseInt(document.getElementById('simulator-modal').dataset.price);
+                const loanTerm = parseInt(document.getElementById('loan-term').value);
+
+                const recargo = {
+                    1: 0,
+                    2: 3,
+                    3: 5,
+                    9: 18,
+                    12: 25
+                }[loanTerm] || loanTerm;
+                
+                const recargoAmount = price * (recargo / 100);
+                const totalCost = price + recargoAmount;
+                const monthlyPayment = totalCost / loanTerm;
+
+                document.getElementById('display-interest').textContent = `AR$ ${recargoAmount.toLocaleString('es-AR')}`;
+                document.getElementById('display-total-cost').textContent = `AR$ ${totalCost.toLocaleString('es-AR')}`;
+                document.getElementById('display-monthly-payment').textContent = `AR$ ${monthlyPayment.toLocaleString('es-AR', { maximumFractionDigits: 2 })}`;
+                document.getElementById('results').classList.remove('hidden');
+            });
+
+            document.getElementById('proceed-to-payment').addEventListener('click', () => {
+                closeModal(simulatorModal);
+                openModal(paymentModal);
+            });
+
+            // Formulario de Pago
+            document.getElementById('close-payment-modal').addEventListener('click', () => {
+                closeModal(paymentModal);
+            });
+
+            const cardNumberInput = document.getElementById('card-number');
+            const cardNameInput = document.getElementById('card-name');
+            const expiryMonthInput = document.getElementById('expiry-month');
+
+            cardNameInput.addEventListener('input', (e) => {
+                e.target.value = e.target.value.toUpperCase();
+            });
+
+            cardNumberInput.addEventListener('input', (e) => {
+                const input = e.target.value.replace(/\D/g, '');
+                const formatted = input.replace(/(\d{4})(?=\d)/g, '$1 ');
+                e.target.value = formatted;
+            });
+
+            cardNumberInput.addEventListener('blur', (e) => {
+                const input = e.target.value.replace(/\D/g, '');
+                if (input.length >= 12) {
+                    const masked = '•'.repeat(input.length - 4) + input.slice(-4);
+                    e.target.value = masked.replace(/(•{4})/g, '$1 ');
+                }
+            });
+
+            cardNumberInput.addEventListener('focus', (e) => {
+                const input = e.target.value.replace(/\s/g, '').replace(/•/g, '');
+                e.target.value = input;
+            });
+
+            expiryMonthInput.addEventListener('input', (e) => {
+                let month = parseInt(e.target.value);
+                if (month > 12) {
+                    e.target.value = '12';
+                } else if (month < 1) {
+                    e.target.value = '';
+                }
+            });
+
+            // Lógica de Envío de Formularios
+            document.getElementById('contact-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                showMessage('¡Tu consulta ha sido enviada con éxito! Nos pondremos en contacto contigo pronto.');
+                e.target.reset();
+            });
+
+            document.getElementById('payment-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                showMessage('¡Pago procesado con éxito! Recibirás una confirmación en tu email.');
+                closeModal(paymentModal);
+                e.target.reset();
+            });
+
+            // Actualizar Precios
+            document.getElementById('update-prices').addEventListener('click', () => {
+                const prices = {
+                    'corolla': 22500000,
+                    'rav4': 29000000,
+                    'hilux': 36000000,
+                    'yaris': 19000000,
+                    'corolla-cross': 25500000,
+                    'sw4': 46000000,
+                    'prius': 31800000,
+                    'fortuner': 43000000,
+                    'sienna': 39200000
+                };
+                for (const car in prices) {
+                    document.getElementById(`price-${car}`).textContent = prices[car].toLocaleString('es-AR');
+                    document.querySelector(`.open-simulator[data-car-price="${document.getElementById(`price-${car}`).getAttribute('data-car-price')}"]`).setAttribute('data-car-price', prices[car]);
+                }
+                showMessage('¡Precios actualizados con los valores más recientes!');
+            });
+        });
+    </script>
+</body>
+</html>
